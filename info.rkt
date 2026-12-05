@@ -8,7 +8,7 @@
 	       "srfi-lib"
 	       "r6rs-lib"
 	       "version-case"
-	       "Scheme-PLUS-for-Racket"
-	       "SRFI-105-for-Racket"))
+	       "Scheme-PLUS-for-Racket" ; contains the collection SRFI-105 (the package SRFI-105-for-Racket is merged into it)
+	       #;"SRFI-105-for-Racket"))
 (define build-deps '("scribble-lib" "racket-doc" "rackunit-lib"))
 (define scribblings '(("scribblings/logiki.scrbl" ())))
