@@ -323,7 +323,8 @@
 (define (string->bar-string s)
   {lg <- (string-length s)}
   {sr <- ""}
-  (for-basic (i 0 {lg - 1})
+  ;;(for-basic (i 0 {lg - 1})
+  (for ({i <+ 0} {i < lg} {i := i + 1})
        {c <- {s[i]}} ;;(string-ref s i)}
        {scbar <- (bar-string c)}
        {sr <- (string-append sr scbar)})

@@ -1839,7 +1839,8 @@ ANNOTATION-ON
 	 (as (expression->string a)) ;;(symbol->string a))
 	 (bs (expression->string b))) ;;(symbol->string b)))
 
-    (for-basic (i 1 {string-length(as) - 1})
+    ;;(for-basic (i 1 {string-length(as) - 1})
+    (for ({i <+ 1} {i < string-length(as)} {i := i + 1})
 
 	 (case {as[i]} ;;(string-ref as i)
 
@@ -3115,16 +3116,19 @@ ANNOTATION-ON
 
   ;; construction of the array
   ;; set the left column containing prime implicants
-  (for-basic (lin 0 {lgt-pi - 1})
+  ;;(for-basic (lin 0 {lgt-pi - 1})
+  (for ({lin <+ 0} {lin < lgt-pi} {lin := lin + 1})
 
        {iepi[(lin + 1) 0] ← vct-prime-implicants[lin]})
 
   ;; identify prime implicants
-  (for-basic (col 1 lgt-mt)
+  ;;(for-basic (col 1 lgt-mt)
+  (for ({col <+ 1} {col ≤ lgt-mt} {col := col + 1})
 
        {cpt-mt ← 0}
 
-       (for-basic (lin 1 lgt-pi)
+       ;;(for-basic (lin 1 lgt-pi)
+       (for ({lin <+ 1} {lin ≤ lgt-pi} {lin := lin + 1})
 
 	    (if (compare-minterm-and-implicant {iepi[lin 0]}
 					       {iepi[0 col]})
@@ -3160,9 +3164,11 @@ ANNOTATION-ON
   {feepi ← #t}
 
   ;; check if function is expressed by essential implicants
-  (for-basic/break break-col (col 1 lgt-mt) ;; loop over minterms
+  ;;(for-basic/break break-col (col 1 lgt-mt) ;; loop over minterms
+  (for ({col <+ 1} {col ≤ lgt-mt} {col := col + 1}) ;; loop over minterms
 
-	     (for-basic/break break-lin (lin 1 lgt-pi) ;; loop over prime implicants
+	     ;;(for-basic/break break-lin (lin 1 lgt-pi) ;; loop over prime implicants
+	     (for ({lin <+ 1} {lin ≤ lgt-pi} {lin := lin + 1}) ;; loop over prime implicants
 
 			;; check wether prime implicant is an essential one?
 			(when (member {iepi[lin 0]} essential-prime-implicants-list)
@@ -3181,9 +3187,9 @@ ANNOTATION-ON
 
 				    {star-in-column ← #t}
 
-				    (break-lin)))) ;; that's enought! we know the minterm is expressed.
+				    (break)))) ;; that's enought! we know the minterm is expressed.
 
-	     ;; end for/break break-lin
+	     ;; end for lin
 
 	     (unless star-in-column
 	       ;;(define xx 7) ; for test
@@ -3196,7 +3202,7 @@ ANNOTATION-ON
 	       )
 
 	     {star-in-column ← #f})  ;; set it for the next loop
-  ;; end for/break break-col
+  ;; end for col
 
   essential-prime-implicants-list)
 
@@ -3371,7 +3377,8 @@ ANNOTATION-ON
 
   {products ← '(())} ;; the product of no sum : one empty product
 
-  (for-basic (col 1 lgt-mt) ;; loop over minterms
+  ;;(for-basic (col 1 lgt-mt) ;; loop over minterms
+  (for ({col <+ 1} {col ≤ lgt-mt} {col := col + 1}) ;; loop over minterms
 
        {mt ← iepi[0 col]}
 
@@ -3379,7 +3386,8 @@ ANNOTATION-ON
 
 	 {sum ← '()} ;; the non essential prime implicants expressing this minterm
 
-	 (for-basic (lin 1 lgt-pi) ;; loop over prime implicants
+	 ;;(for-basic (lin 1 lgt-pi) ;; loop over prime implicants
+	 (for ({lin <+ 1} {lin ≤ lgt-pi} {lin := lin + 1}) ;; loop over prime implicants
 
 	      {prim-imp ← iepi[lin 0]} ;; prime implicant
 

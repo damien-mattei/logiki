@@ -470,7 +470,8 @@
 ;;(count-ones #b11001010) -> 4
 (define (count-ones n)
   (define c 0)
-  (for-basic (i 0 (size-bit n))
+  ;;(for-basic (i 0 (size-bit n))
+  (for ({i <+ 0} {i ≤ (size-bit n)} {i := i + 1})
        (when (bit-test? n i)
 	     (incf c)))
   c)
